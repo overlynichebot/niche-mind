@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>NicheMind - Mindmap</title>
+  <link rel="stylesheet" href="mindmap.css">
+  <script src="lib/cytoscape.min.js"></script>
+</head>
+<body>
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <h1>NicheMind</h1>
+      <p class="subtitle">Connect your thoughts</p>
+    </div>
+
+    <div class="section">
+      <h3>Add to mindmap</h3>
+      <select id="nodeType">
+        <option value="todo">☐ To-do</option>
+        <option value="link">🔗 Link</option>
+        <option value="note">📝 Note</option>
+        <option value="idea">💡 Idea</option>
+      </select>
+      <input type="text" id="nodeContent" placeholder="What's on your mind?">
+      <input type="url" id="nodeUrl" placeholder="https://..." class="hidden">
+      <button id="addNodeBtn">Add to map</button>
+    </div>
+
+    <div class="section hidden" id="selectedSection">
+      <h3>Selected</h3>
+      <div id="selectedInfo"></div>
+      <button id="deleteNodeBtn" class="btn-danger">Delete</button>
+    </div>
+
+    <div class="section">
+      <h3>Connect mode</h3>
+      <label class="toggle">
+        <input type="checkbox" id="connectMode">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Click two nodes to link</span>
+      </label>
+    </div>
+
+    <div class="section">
+      <h3>View</h3>
+      <button id="fitBtn">Fit to screen</button>
+      <button id="exportBtn">Export backup</button>
+      <button id="importBtn">Import backup</button>
+      <input type="file" id="importFile" accept=".json" class="hidden">
+    </div>
+
+    <div class="stats">
+      <span id="nodeCount">0 items</span> · <span id="edgeCount">0 links</span>
+    </div>
+  </div>
+
+  <div id="graph"></div>
+
+  <script src="storage.js"></script>
+  <script src="mindmap.js"></script>
+</body>
+</html>

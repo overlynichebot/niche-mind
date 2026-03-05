@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>NicheMind</h1>
+    <button id="openMindmap" class="btn-primary">Open mindmap</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="todo">To-do</button>
+    <button class="tab-btn" data-tab="link">Link</button>
+    <button class="tab-btn" data-tab="note">Note</button>
+  </div>
+
+  <div class="tab-content" id="todo-tab">
+    <input type="text" id="todoInput" placeholder="What needs doing?">
+    <button id="addTodo" class="btn-add">Add to-do</button>
+  </div>
+
+  <div class="tab-content hidden" id="link-tab">
+    <input type="text" id="linkTitle" placeholder="Title (optional)">
+    <input type="url" id="linkUrl" placeholder="https://...">
+    <button id="addLink" class="btn-add">Save link</button>
+    <button id="saveCurrentPage" class="btn-secondary">Save current page</button>
+  </div>
+
+  <div class="tab-content hidden" id="note-tab">
+    <textarea id="noteInput" placeholder="Type something..."></textarea>
+    <button id="addNote" class="btn-add">Add note</button>
+  </div>
+
+  <div class="recent">
+    <h3>Recent</h3>
+    <ul id="recentList"></ul>
+  </div>
+
+  <script src="storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
